@@ -1,0 +1,167 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1795796966472,
+      "tag": "0000_swift_jane_foster",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1795796997604,
+      "tag": "0001_dados_iniciais",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1795807785250,
+      "tag": "0002_avisos_pluggy",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1795810431661,
+      "tag": "0003_finais_de_cartao",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1795810435252,
+      "tag": "0004_finais_itau",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1795812167267,
+      "tag": "0005_sincronizacao",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1795813869369,
+      "tag": "0006_regras_so_nome",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1795814573564,
+      "tag": "0007_nao_conta",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1795815128595,
+      "tag": "0008_conta",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1795815851602,
+      "tag": "0009_sua_parte",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1795816480504,
+      "tag": "0010_valores_por_mes",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1795817048844,
+      "tag": "0011_parcelamentos_caixinhas",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1796049736577,
+      "tag": "0012_receitas_variaveis",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1796061847599,
+      "tag": "0013_casal",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "6",
+      "when": 1796061851377,
+      "tag": "0014_casal_dados",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "6",
+      "when": 1796063515288,
+      "tag": "0015_caixinhas_publis",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "6",
+      "when": 1796063518506,
+      "tag": "0016_publis_dados",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "6",
+      "when": 1796070111864,
+      "tag": "0017_total_parcelamento",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "6",
+      "when": 1796070707333,
+      "tag": "0018_moeda_original",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "6",
+      "when": 1796070931478,
+      "tag": "0019_valor_editado",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "6",
+      "when": 1796072136653,
+      "tag": "0020_cores_categorias",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "6",
+      "when": 1796132413041,
+      "tag": "0021_renda_extra",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "6",
+      "when": 1796138658976,
+      "tag": "0022_renda_extra_prevista",
+      "breakpoints": true
+    }
+  ]
+}

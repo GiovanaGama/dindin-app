@@ -1,0 +1,54 @@
+{
+	// Configuração do Worker. Docs: https://developers.cloudflare.com/workers/wrangler/configuration/
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "dindin",
+	"main": "worker/index.ts",
+	"compatibility_date": "2026-11-01",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	// As telas (build do Vite) são servidas pelo próprio Worker.
+	// Rotas desconhecidas caem no index.html, como toda SPA.
+	"assets": {
+		"not_found_handling": "single-page-application",
+		"run_worker_first": [
+			"/api/*",
+			"/webhooks/*"
+		]
+	},
+	// Banco D1. Crie com: npx wrangler d1 create dindin
+	// database_id do banco criado em 27/11/2026.
+	// Backup semanal do banco (worker/backup.ts). Fica 8 semanas.
+	"r2_buckets": [
+		{
+			"binding": "BACKUPS",
+			"bucket_name": "dindin-backups"
+		}
+	],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "dindin",
+			"database_id": "00000000-0000-0000-0000-000000000000",
+			"migrations_dir": "drizzle"
+		}
+	],
+	// Sincronização (ADR-07): a cada 15 min, uma conexão por vez se tiver mais de 4 h.
+	"triggers": {
+		"crons": [
+			"*/15 * * * *"
+		]
+	},
+	// Valores públicos (não secretos). Segredos vão com: npx wrangler secret put NOME
+	"vars": {
+		// Ex.: "suaequipe.cloudflareaccess.com" (Zero Trust > Settings > Custom Pages)
+		"ACCESS_TEAM_DOMAIN": "suaequipe.cloudflareaccess.com",
+		// Application Audience (AUD) Tag da aplicação no Access
+		"ACCESS_AUD": "cole-aqui-o-AUD-da-aplicacao-no-Access",
+		// Único e-mail que pode entrar
+		"ALLOWED_EMAIL": "voce@exemplo.com"
+	},
+	"observability": {
+		"enabled": true
+	}
+}

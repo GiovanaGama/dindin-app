@@ -1,0 +1,1 @@
+ALTER TABLE `installment_plans` ADD `total_cents` integer;

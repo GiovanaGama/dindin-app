@@ -1,0 +1,1 @@
+ALTER TABLE `extra_incomes` ADD `expected` integer DEFAULT 0 NOT NULL;

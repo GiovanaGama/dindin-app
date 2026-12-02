@@ -1,0 +1,11 @@
+# Copie para .dev.vars para rodar o Worker localmente (npm run dev).
+# O .dev.vars NUNCA vai para o Git. Em produção, use: npx wrangler secret put NOME
+
+# Só para desenvolvimento local: pula a checagem do Cloudflare Access.
+# Em produção esta variável não existe, e o Worker exige o token do Access.
+DEV_BYPASS_ACCESS=true
+
+PLUGGY_CLIENT_ID=
+PLUGGY_CLIENT_SECRET=
+# Segredo usado para conferir a assinatura dos webhooks da Pluggy
+PLUGGY_WEBHOOK_SECRET=

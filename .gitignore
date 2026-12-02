@@ -1,0 +1,23 @@
+# Dependências e build
+node_modules/
+dist/
+.wrangler/
+*.tsbuildinfo
+
+# Segredos: NUNCA versionar
+.dev.vars
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dados reais exportados pela Pluggy (scripts/explorar-pluggy.ts)
+data/
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/

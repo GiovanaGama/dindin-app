@@ -1,0 +1,46 @@
+{
+  "name": "dindin",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "App pessoal de finanças: faturas por ciclo, conta bancária, reservas e checklist de pagamentos.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite build && vite preview",
+    "deploy": "npm run build && wrangler deploy",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -b",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate:local": "wrangler d1 migrations apply dindin --local",
+    "db:migrate:remote": "wrangler d1 migrations apply dindin --remote",
+    "pluggy:explorar": "tsx scripts/explorar-pluggy.ts",
+    "backup:local": "wrangler d1 export dindin --remote --output data/dindin-backup.sql",
+    "secrets:scan": "gitleaks git --verbose"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.108.4",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^4.13.23",
+    "jose": "^6.2.18",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^7.18.7",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.70.2",
+    "@cloudflare/workers-types": "^5.20261127.1",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "drizzle-kit": "^0.31.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.169.0"
+  }
+}
