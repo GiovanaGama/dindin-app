@@ -456,8 +456,8 @@ export default {
   async scheduled(_event: ScheduledController, env: Env, ctx: ExecutionContext) {
     ctx.waitUntil(
       (async () => {
-        const id = await stalestConnection(env, 4);
-        if (id) await syncConnection(env, id, 'cron');
+        const id = await stalestConnection(env, 4).catch((err) => (console.error('cron sync', err), null));
+        if (id) await syncConnection(env, id, 'cron').catch((err) => console.error('cron sync', err));
         // Backup semanal: um pedaço por execução (domingo, ou se o último tiver mais de 7 dias).
         await backupStep(env).catch((err) => console.error('backup', err));
         // Taxa DI do Banco Central para o rendimento das caixinhas (só quando falta; no máximo 1x por hora).

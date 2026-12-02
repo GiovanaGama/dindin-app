@@ -1,5 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { caixinhaBalance } from './cdi';
+import { caixinhaBalance, dailyFromAnnual, fillBusinessDays } from './cdi';
+
+describe('plano B do CDI', () => {
+  it('13,65% a.a. vira a taxa diária que o BC publica', () => {
+    expect(dailyFromAnnual(13.65)).toBe(0.050788);
+  });
+  it('preenche só dias úteis (sem fim de semana e feriado)', () => {
+    // 27/11 sex, 28 sáb, 29 dom, 30 seg (feriado de teste), 01/12 ter
+    const r = fillBusinessDays('2026-11-27', '2026-12-01', 0.05, new Set(['2026-11-30']));
+    expect(r.map((x) => x.date)).toEqual(['2026-11-27', '2026-12-01']);
+  });
+});
 
 const rates = [
   { date: '2026-11-23', rate: 0.05 },

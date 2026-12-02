@@ -5,7 +5,7 @@
  * Publis: histórico separado do dinheiro a mais das publis (não conta como renda).
  */
 import type { CaixinhaItem, CaixinhasResponse, PubliItem } from '../../shared/api-types';
-import { caixinhaBalance, type Rate } from '../../shared/cdi';
+import { caixinhaBalance, dailyFromAnnual, fillBusinessDays, type Rate } from '../../shared/cdi';
 import { addDays } from '../../shared/dates';
 import type { Env } from '../env';
 import { todayBr } from './views';
@@ -122,20 +122,43 @@ export async function updateCdi(env: Env): Promise<number> {
   else if (info.maxr! < yesterday) from = addDays(info.maxr!, 1);
   else return 0;
   if (from > yesterday) return 0;
-  const url = `https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados?formato=json&dataInicial=${br(from)}&dataFinal=${br(todayBr())}`;
-  const res = await fetch(url, { headers: { Accept: 'application/json', 'User-Agent': 'dindin' } });
-  if (!res.ok) throw new Error(`BCB ${res.status}`);
-  const data = (await res.json()) as { data: string; valor: string }[];
-  if (!Array.isArray(data) || !data.length) return 0;
-  const rows = data
-    .map((d) => ({ date: `${d.data.slice(6, 10)}-${d.data.slice(3, 5)}-${d.data.slice(0, 2)}`, rate: Number(d.valor) }))
-    .filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d.date) && Number.isFinite(d.rate) && d.rate >= 0 && d.rate < 1);
+  let rows: Rate[];
+  try {
+    rows = await fromBcb(from);
+  } catch (err) {
+    // O BC bloqueia (403) pedidos vindos da Cloudflare: usa o CDI atual da BrasilAPI.
+    console.warn('cdi: BCB falhou, usando BrasilAPI', err);
+    rows = await fromBrasilApi(env, from, yesterday);
+  }
+  if (!rows.length) return 0;
   for (let i = 0; i < rows.length; i += 100) {
     await env.DB.batch(
       rows.slice(i, i + 100).map((r) => env.DB.prepare('INSERT INTO cdi_rates (date, rate) VALUES (?, ?) ON CONFLICT(date) DO UPDATE SET rate = excluded.rate').bind(r.date, r.rate)),
     );
   }
   return rows.length;
+}
+
+const validRate = (r: Rate) => /^\d{4}-\d{2}-\d{2}$/.test(r.date) && Number.isFinite(r.rate) && r.rate >= 0 && r.rate < 1;
+
+/** Série SGS 12 (taxa DI diária) do Banco Central. */
+async function fromBcb(from: string): Promise<Rate[]> {
+  const url = `https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados?formato=json&dataInicial=${br(from)}&dataFinal=${br(todayBr())}`;
+  const res = await fetch(url, { headers: { Accept: 'application/json', 'User-Agent': 'dindin' } });
+  if (!res.ok) throw new Error(`BCB ${res.status}`);
+  const data = (await res.json()) as { data: string; valor: string }[];
+  if (!Array.isArray(data)) throw new Error('BCB resposta inesperada');
+  return data.map((d) => ({ date: `${d.data.slice(6, 10)}-${d.data.slice(3, 5)}-${d.data.slice(0, 2)}`, rate: Number(d.valor) })).filter(validRate);
+}
+
+/** CDI anual atual (BrasilAPI) convertido para taxa diária em cada dia útil que falta. */
+async function fromBrasilApi(env: Env, from: string, to: string): Promise<Rate[]> {
+  const res = await fetch('https://brasilapi.com.br/api/taxas/v1/cdi', { headers: { Accept: 'application/json', 'User-Agent': 'dindin' } });
+  if (!res.ok) throw new Error(`BrasilAPI ${res.status}`);
+  const { valor } = (await res.json()) as { valor: number };
+  if (!Number.isFinite(valor) || valor <= 0 || valor > 100) throw new Error(`BrasilAPI CDI inválido: ${valor}`);
+  const hol = await env.DB.prepare('SELECT date FROM holidays WHERE date BETWEEN ? AND ?').bind(from, to).all<{ date: string }>();
+  return fillBusinessDays(from, to, dailyFromAnnual(valor), new Set(hol.results.map((h) => h.date))).filter(validRate);
 }
 
 // ---- publis ----

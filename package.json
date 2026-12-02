@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "App pessoal de finanças: faturas por ciclo, conta bancária, reservas e checklist de pagamentos.",
+  "description": "Personal finance PWA: card purchases from five Brazilian banks via Open Finance, grouped by bill due month, with shared expenses, reserves and savings boxes.",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
