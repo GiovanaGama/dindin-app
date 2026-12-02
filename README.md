@@ -4,6 +4,15 @@ App de finanças pessoais feito sob medida: junta os cartões de cinco bancos, a
 
 > Esta é uma cópia pública para portfólio, com dados e identificadores trocados por exemplos. A versão em uso roda num repositório privado.
 
+<p align="center">
+  <img src="docs/prints/inicio.png" width="180" alt="Início: quanto ainda dá para gastar no cartão no mês">
+  <img src="docs/prints/cartao.png" width="180" alt="Cartão: compras dos cinco bancos pelo mês do vencimento">
+  <img src="docs/prints/compra.png" width="180" alt="Compra do casal dividida por porcentagem">
+  <img src="docs/prints/renda.png" width="180" alt="Renda: sobra para o cartão e checklist do mês">
+  <img src="docs/prints/caixinhas.png" width="180" alt="Caixinhas com rendimento automático pelo CDI">
+</p>
+<p align="center"><sub>Início · Cartão · Compra do casal · Renda · Caixinhas (dados de exemplo)</sub></p>
+
 ## O que ele faz de diferente
 
 - **Tudo pelo mês em que a fatura vence.** O cartão conta no mês em que o dinheiro sai de verdade, não no mês da compra. O Início mostra quanto ainda dá para gastar: renda − contas fixas − faturas − reservas.
